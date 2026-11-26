@@ -15,12 +15,20 @@ add_subdirectory(python)
 # However, by default object code for static library is not compiled with -fPIC. Embedding
 # such static library in a shared library can cause runtime failure on some architectures,
 # such as z. So we override the default and explicitly compile with -fPIC.
+# int8 QLinearConv 内核要用 usdot（Armv8.6 i8mm，Apple M 系列支持）；只给这个文件单独开特性，
+# 不影响其它 runtime 源文件的可移植性。非 aarch64 平台由源文件里的宏自动回退到标量。
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "arm64|aarch64|ARM64")
+  set_source_files_properties(OMQLinearConv.c PROPERTIES
+    COMPILE_FLAGS "-march=armv8.2-a+dotprod+i8mm")
+endif()
+
 add_onnx_mlir_library(cruntime STATIC
   OMExternalConstant.c
   OMIndexLookup.c
   OMInstrument.c
   OMRandomNormal.c
   OMRandomUniform.c
+  OMQLinearConv.c
   OMResize.c
   OMSort.c
   OMTopK.c

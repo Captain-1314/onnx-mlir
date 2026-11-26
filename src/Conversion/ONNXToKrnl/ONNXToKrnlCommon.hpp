@@ -438,6 +438,9 @@ void populateLoweringONNXCategoryMapperOpPattern(
     mlir::RewritePatternSet &, mlir::TypeConverter &, mlir::MLIRContext *);
 
 // `NN` directory methods:
+void populateLoweringONNXQLinearConvOpPattern(mlir::RewritePatternSet &,
+    mlir::TypeConverter &, mlir::MLIRContext *);
+
 void populateLoweringONNXConvOpPattern(mlir::RewritePatternSet &,
     mlir::TypeConverter &, mlir::MLIRContext *, bool enableParallel,
     std::string opsForCall);

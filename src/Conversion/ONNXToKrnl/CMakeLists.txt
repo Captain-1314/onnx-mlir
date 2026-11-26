@@ -44,6 +44,7 @@ add_onnx_mlir_library(OMONNXToKrnl
   NN/GridSample.cpp
   NN/Normalization.cpp
   NN/Pooling.cpp
+  NN/QLinearConv.cpp
   ObjectDetection/NonMaxSuppression.cpp
   Quantization/DynamicQuantizeLinear.cpp
   Quantization/QuantizeLinear.cpp
